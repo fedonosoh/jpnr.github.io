@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Juntos pero no revueltos — Cuenta regresiva</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&amp;family=Bebas+Neue&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#120A0C}
+a{color:#E8B64C}a:hover{color:#F5D27E}
+.curtain{position:absolute;top:0;bottom:0;width:9%;background:repeating-linear-gradient(90deg,#4A0A12 0,#8E1B2A 22px,#4A0A12 44px)}
+@media (max-width:760px){.curtain{display:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #120A0C; color: #F5E9D3; font-family: Inter, system-ui, sans-serif">
+
+<header style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #CDBFA8">
+<span>31 · 12 · 2026 — Función única</span>
+<span style="display: flex; align-items: center; gap: 10px">
+<svg aria-hidden="true" width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#E8B64C" stroke-width="2" stroke-linecap="round"><path d="M2 10v4M7 5v9M12 8v6M17 2v12"></path></svg>
+Algo se está ensayando
+</span>
+</header>
+
+<section style="position: relative; overflow: hidden; padding: 48px 24px 72px; background: #1A0D11">
+<div class="curtain" style="left: 0"></div>
+<div class="curtain" style="right: 0"></div>
+<div style="position: relative; max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 36px; text-align: center">
+
+<p style="margin: 0; font-size: 15px; letter-spacing: 0.32em; text-transform: uppercase; color: #E8B64C">Esta noche no es como las otras</p>
+
+<div style="width: 100%; box-sizing: border-box; padding: 16px; border-radius: 18px; background: radial-gradient(circle, #FFE3A0 0 3.5px, rgba(255,227,160,0.15) 4.5px, transparent 6px) 0 0 / 26px 26px, #3A121A; box-shadow: 0 0 60px rgba(232,182,76,0.25)">
+<div style="background: #120A0C; border-radius: 8px; padding: 44px 24px 40px; display: flex; flex-direction: column; gap: 14px; align-items: center">
+<span style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #CDBFA8">La familia presenta</span>
+<h1 style="margin: 0; font-family: Limelight, serif; font-weight: 400; font-size: clamp(40px, 7vw, 88px); line-height: 1.05; color: {{accent}}">Juntos pero<br>no revueltos</h1>
+<span style="font-size: 16px; color: #F5E9D3">Año Nuevo · Edición 2026</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 18px; width: 100%">
+<p style="margin: 0; font-size: 18px; color: #F5E9D3">Se levanta el telón en</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+<sc-for list="{{units}}" as="u" hint-placeholder-count="4">
+<div style="background: #241016; border: 1px solid #5A2530; border-radius: 12px; padding: 18px 8px 14px; display: flex; flex-direction: column; gap: 4px; align-items: center">
+<span style="font-family: 'Bebas Neue', Inter, sans-serif; font-size: clamp(48px, 8vw, 104px); line-height: 1; color: #F5E9D3; font-variant-numeric: tabular-nums">{{u.value}}</span>
+<span style="font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #CDBFA8">{{u.label}}</span>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-family: Limelight, serif; font-size: 28px; color: #E8B64C">¡Arriba el telón!</p>
+</sc-if>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+<a href="#entrada" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #E8B64C; color: #1A0D11; font-weight: 700; text-decoration: none">Reservar mi butaca</a>
+<a href="#pistas" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; border: 1px solid #E8B64C; color: #E8B64C; font-weight: 600; text-decoration: none">Ver las pistas</a>
+</div>
+</div>
+</section>
+
+<section id="pistas" style="max-width: 980px; margin: 0 auto; padding: 80px 24px 40px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #E8B64C">Lado A</span>
+<h2 style="margin: 0; font-family: Limelight, serif; font-weight: 400; font-size: 44px; color: #F5E9D3">Pistas para curiosos</h2>
+</div>
+<p style="margin: 0; max-width: 340px; font-size: 15px; line-height: 1.5; color: #CDBFA8">Se libera una nueva cada semana. No preguntes en el grupo: nadie va a soltar nada.</p>
+</div>
+
+<ol style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #3A1C22">
+<li style="display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 22px 4px; border-bottom: 1px solid #3A1C22">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: #E8B64C">01</span>
+<div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 19px; font-weight: 600">Este año, nadie llega en silencio.</strong><span style="font-size: 14px; color: #CDBFA8">Tómalo como quieras.</span></div>
+<span style="font-size: 14px; color: #CDBFA8; font-variant-numeric: tabular-nums">3:12</span>
+</li>
+<li style="display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 22px 4px; border-bottom: 1px solid #3A1C22">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: #E8B64C">02</span>
+<div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 19px; font-weight: 600">Practica tu mejor entrada.</strong><span style="font-size: 14px; color: #CDBFA8">Va a haber público. Y aplausos (o no).</span></div>
+<span style="font-size: 14px; color: #CDBFA8; font-variant-numeric: tabular-nums">2:47</span>
+</li>
+<li style="display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 22px 4px; border-bottom: 1px solid #3A1C22">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: #E8B64C">03</span>
+<div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 19px; font-weight: 600">Hay un programa. Todavía no lo vas a ver.</strong><span style="font-size: 14px; color: #CDBFA8">Algunos ya están en él sin saberlo.</span></div>
+<span style="font-size: 14px; color: #CDBFA8; font-variant-numeric: tabular-nums">4:05</span>
+</li>
+<li style="display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 22px 4px; border-bottom: 1px solid #3A1C22">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: #E8B64C">04</span>
+<div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 19px; font-weight: 600">Cuida la garganta en diciembre.</strong><span style="font-size: 14px; color: #CDBFA8">Por si acaso.</span></div>
+<span style="font-size: 14px; color: #CDBFA8; font-variant-numeric: tabular-nums">3:33</span>
+</li>
+<li style="display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 22px 4px; border-bottom: 1px solid #3A1C22; opacity: 0.55">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: #E8B64C">05</span>
+<div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 19px; font-weight: 600">Pista bloqueada</strong><span style="font-size: 14px; color: #CDBFA8">Se revela el 24 de diciembre.</span></div>
+<span style="font-size: 14px; color: #CDBFA8">—:——</span>
+</li>
+</ol>
+</section>
+
+<section id="entrada" style="max-width: 980px; margin: 0 auto; padding: 40px 24px 80px">
+<div style="display: flex; flex-wrap: wrap; border-radius: 16px; overflow: hidden; background: #F5E9D3; color: #1A0D11">
+<div style="flex: 999 1 420px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #7A1626; font-weight: 700">Entrada general · Función de gala</span>
+<h3 style="margin: 0; font-family: Limelight, serif; font-weight: 400; font-size: 34px">Juntos pero no revueltos</h3>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #6B5A4E; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em">Admite</span><strong>Toda la familia</strong></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #6B5A4E; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em">Fila</span><strong>La de siempre</strong></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #6B5A4E; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em">Butaca</span><strong>La que alcances</strong></div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A3A30">Lugar: [LUGAR] · Hora de apertura de puertas: [HORA]</p>
+</div>
+<div style="flex: 1 1 220px; padding: 32px; border-left: 2px dashed #C9B79C; display: flex; flex-direction: column; gap: 14px; justify-content: center; align-items: flex-start; background: #EDDFC6">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 44px; line-height: 1; color: #7A1626">31 · 12</span>
+<button type="button" style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: #7A1626; color: #F5E9D3; font: 600 15px Inter, sans-serif; cursor: pointer">Confirmo asistencia</button>
+<span style="font-size: 12px; color: #6B5A4E">Se ruega puntualidad. La obertura no espera.</span>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #3A1C22; padding: 28px 24px; text-align: center; font-size: 13px; color: #CDBFA8; display: flex; flex-direction: column; gap: 6px">
+<span>Una producción familiar · Temporada 2026</span>
+<span>Se ruega no hacer spoilers en el grupo.</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E8B64C","options":["#E8B64C","#F5E9D3","#E86A5C"]},"$preview":{"width":1440,"height":2050}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.timer = setInterval(() => this.forceUpdate(), 1000);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+  renderVals() {
+    const target = new Date('2026-12-31T00:00:00-03:00').getTime();
+    const diff = Math.max(0, target - Date.now());
+    const s = Math.floor(diff / 1000);
+    const pad = (n) => String(n).padStart(2, '0');
+    return {
+      accent: this.props.accent ?? '#E8B64C',
+      done: diff === 0,
+      units: [
+        { value: pad(Math.floor(s / 86400)), label: 'Días' },
+        { value: pad(Math.floor((s % 86400) / 3600)), label: 'Horas' },
+        { value: pad(Math.floor((s % 3600) / 60)), label: 'Minutos' },
+        { value: pad(s % 60), label: 'Segundos' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
