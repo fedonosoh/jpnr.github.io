@@ -50,22 +50,27 @@
       <p class="meta">Mapuweñimen, San Fernando · Apertura de puertas 21:45 hrs · Función 22:00 hrs</p>
     </div>
 
-    <form id="rsvp" novalidate>
+    <form id="rsvp" method="POST" action="https://formsubmit.co/fe.donosoh@gmail.com" novalidate>
+      <input type="hidden" name="_subject" value="Confirmación de asistencia — Juntos pero no revueltos">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
       <div class="row">
         <label>Nombre
-          <input name="nombre" autocomplete="given-name" required>
+          <input name="Nombre" autocomplete="given-name" required>
         </label>
         <label>Apellido
-          <input name="apellido" autocomplete="family-name" required>
+          <input name="Apellido" autocomplete="family-name" required>
         </label>
       </div>
       <label>Expectativas
         <span class="hint">¿Qué esperas de esta función?</span>
-        <textarea name="expectativas" required></textarea>
+        <textarea name="Expectativas" required></textarea>
       </label>
       <label>Deseos
         <span class="hint">Lo que le pides al 2027 (queda entre tú y la producción).</span>
-        <textarea name="deseos" required></textarea>
+        <textarea name="Deseos" required></textarea>
       </label>
       <p class="msg err" id="err" hidden></p>
       <button type="submit" id="send">Confirmo mi butaca</button>
@@ -83,67 +88,41 @@
 <footer>Una producción familiar · Temporada 2026</footer>
 
 <script>
-  // ── Dónde llegan las confirmaciones ──────────────────────────────
-  // Completa UNA de las dos opciones:
-  //  email:    las respuestas llegan a ese correo (vía formsubmit.co;
-  //            la primera vez llega un correo para activarlo).
-  //  whatsapp: abre WhatsApp con el mensaje listo para enviar a ese número
-  //            (formato internacional sin "+", ej. 56912345678).
-  const DESTINO = { email: 'fe.donosoh@gmail.com', whatsapp: '' };
-  // ─────────────────────────────────────────────────────────────────
-
+  // Las confirmaciones llegan a fe.donosoh@gmail.com vía formsubmit.co
+  // (la dirección está en el atributo action del <form>).
   const form = document.getElementById('rsvp');
   const err = document.getElementById('err');
   const send = document.getElementById('send');
   const done = document.getElementById('done');
 
+  // Al volver de FormSubmit, mostrar la confirmación.
+  if (new URLSearchParams(location.search).has('enviado')) {
+    form.hidden = true; done.hidden = false;
+  }
+
   function showError(text) { err.textContent = text; err.hidden = false; }
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  form.addEventListener('submit', (e) => {
     err.hidden = true;
-    const data = Object.fromEntries(new FormData(form).entries());
-    for (const k in data) data[k] = String(data[k]).trim();
-    if (!data.nombre || !data.apellido || !data.expectativas || !data.deseos) {
+    const get = (n) => form.elements[n].value.trim();
+    if (!get('Nombre') || !get('Apellido') || !get('Expectativas') || !get('Deseos')) {
+      e.preventDefault();
       showError('Completa los cuatro campos para reservar tu butaca.');
       return;
     }
-
-    if (DESTINO.email) {
-      send.disabled = true; send.textContent = 'Enviando…';
-      try {
-        const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(DESTINO.email), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            _subject: 'Confirmación: ' + data.nombre + ' ' + data.apellido,
-            _template: 'table',
-            Nombre: data.nombre, Apellido: data.apellido,
-            Expectativas: data.expectativas, Deseos: data.deseos
-          })
-        });
-        if (!res.ok) throw new Error(res.status);
-        form.hidden = true; done.hidden = false;
-      } catch (_) {
-        showError('No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.');
-      } finally {
-        send.disabled = false; send.textContent = 'Confirmo mi butaca';
-      }
+    if (location.protocol === 'file:') {
+      e.preventDefault();
+      showError('Este formulario solo funciona desde el sitio publicado, no abriendo el archivo en tu computador.');
       return;
     }
-
-    if (DESTINO.whatsapp) {
-      const text = 'Confirmo asistencia a "Juntos pero no revueltos" 🎭\n' +
-        'Nombre: ' + data.nombre + ' ' + data.apellido + '\n' +
-        'Expectativas: ' + data.expectativas + '\n' +
-        'Deseos: ' + data.deseos;
-      window.open('https://wa.me/' + DESTINO.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(text), '_blank');
-      form.hidden = true; done.hidden = false;
-      return;
-    }
-
-    showError('El formulario aún no tiene destino configurado.');
+    form.elements['_subject'].value = 'Confirmación: ' + get('Nombre') + ' ' + get('Apellido');
+    form.elements['_next'].value = location.origin + location.pathname + '?enviado=1';
+    send.disabled = true; send.textContent = 'Enviando…';
+    // El envío sigue de forma normal hacia FormSubmit, que redirige de vuelta aquí.
   });
+
+  // Si el navegador vuelve atrás con el botón deshabilitado, reactivarlo.
+  window.addEventListener('pageshow', () => { send.disabled = false; send.textContent = 'Confirmo mi butaca'; });
 </script>
 </body>
 </html>
